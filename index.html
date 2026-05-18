@@ -4,6 +4,10 @@
 <title>ChatX ULTRA PRO</title>
 
 <style>
+*{
+  box-sizing:border-box;
+}
+
 body{
   margin:0;
   font-family:system-ui;
@@ -18,17 +22,50 @@ body{
   width:260px;
   background:#111827;
   padding:10px;
+  border-right:1px solid #1f2937;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  margin-bottom:20px;
+  text-align:center;
 }
 
 .room{
-  padding:10px;
+  padding:12px;
   margin:6px 0;
+  background:#1f2937;
+  border-radius:12px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.room:hover{
+  background:#374151;
+  transform:scale(1.02);
+}
+
+.room.active{
+  background:#5865F2;
+}
+
+.online{
+  margin-top:15px;
+  font-size:13px;
+}
+
+.userCard{
+  padding:10px;
+  margin-top:6px;
   background:#1f2937;
   border-radius:10px;
   cursor:pointer;
 }
 
-.room:hover{background:#374151}
+.userCard:hover{
+  background:#374151;
+}
 
 /* CHAT */
 .chat{
@@ -37,14 +74,28 @@ body{
   flex-direction:column;
 }
 
+/* TOP */
 .top{
-  height:60px;
+  height:65px;
   background:#111827;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:0 15px;
+  padding:0 20px;
   border-bottom:1px solid #1f2937;
+}
+
+.topLeft{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.serverIcon{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:#5865F2;
 }
 
 /* BOX */
@@ -62,10 +113,21 @@ body{
   display:flex;
   gap:10px;
   background:#1f2937;
-  padding:10px;
-  border-radius:12px;
+  padding:12px;
+  border-radius:14px;
   max-width:75%;
-  position:relative;
+  animation:show 0.2s ease;
+}
+
+@keyframes show{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
 .me{
@@ -74,10 +136,11 @@ body{
 }
 
 .avatar{
-  width:35px;
-  height:35px;
+  width:40px;
+  height:40px;
   border-radius:50%;
   background:#374151;
+  flex-shrink:0;
 }
 
 .content{
@@ -88,212 +151,481 @@ body{
 .name{
   font-size:13px;
   font-weight:bold;
-  color:#9ca3af;
+  color:#cbd5e1;
 }
 
 .text{
-  font-size:14px;
+  font-size:15px;
+  margin-top:4px;
+  word-break:break-word;
 }
 
 .time{
-  font-size:10px;
-  opacity:0.5;
-  margin-top:3px;
+  font-size:11px;
+  opacity:0.6;
+  margin-left:6px;
 }
 
-/* actions */
+/* ACTIONS */
 .actions{
-  margin-top:5px;
+  margin-top:8px;
 }
 
 .actions button{
-  font-size:10px;
-  margin-right:5px;
-  padding:4px 6px;
+  padding:5px 8px;
+  font-size:11px;
   border:none;
-  border-radius:5px;
+  border-radius:7px;
+  margin-right:5px;
   cursor:pointer;
+  background:#111827;
+  color:white;
 }
 
 /* INPUT */
 .input{
   display:flex;
-  padding:10px;
+  padding:12px;
   background:#111827;
   border-top:1px solid #1f2937;
 }
 
-input{
+.input input{
   flex:1;
-  padding:12px;
+  padding:14px;
   border:none;
-  border-radius:10px;
+  border-radius:12px;
   background:#1f2937;
   color:white;
+  outline:none;
+  font-size:14px;
 }
 
-button{
-  margin-left:10px;
+.input button{
+  margin-left:8px;
   padding:12px;
   border:none;
-  border-radius:10px;
+  border-radius:12px;
   background:#5865F2;
   color:white;
   cursor:pointer;
+  transition:0.2s;
 }
 
-button:hover{background:#4752c4}
+.input button:hover{
+  background:#4752c4;
+  transform:scale(1.05);
+}
 
-/* online */
-.online{
-  font-size:12px;
-  opacity:0.8;
+/* SCROLL */
+::-webkit-scrollbar{
+  width:6px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#374151;
+  border-radius:10px;
 }
 </style>
 </head>
 
 <body>
 
+<!-- SIDEBAR -->
 <div class="sidebar">
-  <h3>🔥 ChatX ULTRA</h3>
 
-  <div class="room" onclick="setRoom('global')">🌍 Global</div>
-  <div class="room" onclick="setRoom('gaming')">🎮 Gaming</div>
-  <div class="room" onclick="setRoom('friends')">👥 Friends</div>
-
-  <hr>
-  <div id="online" class="online"></div>
-</div>
-
-<div class="chat">
-
-  <div class="top">
-    <div id="title"># global</div>
-    <div>⚡ Live Chat</div>
+  <div class="logo">
+    🔥 ChatX
   </div>
 
+  <div class="room active" onclick="setRoom('global')">
+    🌍 Global
+  </div>
+
+  <div class="room" onclick="setRoom('gaming')">
+    🎮 Gaming
+  </div>
+
+  <div class="room" onclick="setRoom('friends')">
+    👥 Friends
+  </div>
+
+  <div class="room" onclick="setRoom('music')">
+    🎵 Music
+  </div>
+
+  <hr style="border-color:#1f2937">
+
+  <div id="online" class="online"></div>
+
+</div>
+
+<!-- CHAT -->
+<div class="chat">
+
+  <!-- TOP -->
+  <div class="top">
+
+    <div class="topLeft">
+      <div class="serverIcon"></div>
+      <div id="title"># global</div>
+    </div>
+
+    <div>
+      ⚡ ChatX ULTRA
+    </div>
+
+  </div>
+
+  <!-- MESSAGES -->
   <div class="box" id="box"></div>
 
+  <!-- INPUT -->
   <div class="input">
+
     <input id="msg" placeholder="Type message...">
+
+    <input type="file" id="imageInput" hidden>
+
+    <button onclick="uploadImage()">📸</button>
+
+    <button onclick="recordVoice()">🎤</button>
+
     <button onclick="send()">Send</button>
+
   </div>
 
 </div>
 
 <script src="/socket.io/socket.io.js"></script>
+
 <script>
 let socket = io();
 
-let user = prompt("Your name:");
+let user =
+localStorage.getItem("user")
+|| prompt("Your name:");
+
+localStorage.setItem("user",user);
+
 let room = "global";
+
+let dmTarget = null;
 
 socket.emit("join", user);
 
 /* ROOM */
 function setRoom(r){
+
   room = r;
-  document.getElementById("title").innerText = "# " + room;
-  document.getElementById("box").innerHTML = "";
+
+  dmTarget = null;
+
+  document.getElementById("title")
+  .innerText = "# " + room;
+
+  document.getElementById("box")
+  .innerHTML = "";
+
+}
+
+/* 💌 OPEN DM */
+function openDM(name){
+
+  dmTarget = name;
+
+  document.getElementById("title")
+  .innerText =
+  "💌 DM : " + name;
+
+  document.getElementById("box")
+  .innerHTML = "";
+
 }
 
 /* SEND */
 function send(){
-  let msg = document.getElementById("msg").value;
+
+  let msg =
+  document.getElementById("msg").value;
+
   if(!msg) return;
 
-  socket.emit("message",{
-    id: Date.now(),
-    user,
-    msg,
-    room,
-    time: new Date().toLocaleTimeString()
-  });
+  // 💌 DM
+  if(dmTarget){
+
+    socket.emit("dm",{
+      from:user,
+      to:dmTarget,
+      msg,
+      time:new Date().toLocaleTimeString()
+    });
+
+  }else{
+
+    socket.emit("message",{
+      id:Date.now(),
+      user,
+      msg,
+      room,
+      time:new Date().toLocaleTimeString()
+    });
+
+  }
 
   document.getElementById("msg").value = "";
+
 }
 
-/* RECEIVE */
+/* RECEIVE MESSAGE */
 socket.on("message",(d)=>{
 
   if(d.room !== room) return;
 
-  let div = document.createElement("div");
+  addMessage(d);
+
+});
+
+/* RECEIVE DM */
+socket.on("dm",(d)=>{
+
+  if(
+    d.from !== user &&
+    d.to !== user
+  ) return;
+
+  addMessage({
+    user:d.from,
+    msg:"💌 " + d.msg,
+    time:d.time
+  });
+
+});
+
+/* ADD MESSAGE */
+function addMessage(d){
+
+  let div =
+  document.createElement("div");
+
   div.className = "msg";
 
-  if(d.user === user) div.classList.add("me");
+  if(d.user === user){
+    div.classList.add("me");
+  }
 
   div.innerHTML = `
     <div class="avatar"></div>
 
     <div class="content">
-      <div class="name">${d.user} <span class="time">${d.time}</span></div>
-      <div class="text">${d.msg}</div>
+
+      <div class="name">
+        ${d.user}
+
+        <span class="time">
+          ${d.time || ""}
+        </span>
+      </div>
+
+      <div class="text">
+        ${d.msg}
+      </div>
 
       <div class="actions">
-        <button onclick="del('${d.id}')">🗑</button>
-        <button onclick="edit('${d.id}')">✏️</button>
+
+        <button onclick="editMsg(this)">
+          ✏️
+        </button>
+
+        <button onclick="deleteMsg(this)">
+          🗑
+        </button>
+
       </div>
+
     </div>
   `;
 
-  document.getElementById("box").appendChild(div);
+  document
+  .getElementById("box")
+  .appendChild(div);
 
   scroll();
 
   notify(d);
-});
+
+}
 
 /* DELETE */
-function del(id){
-  socket.emit("delete",id);
+function deleteMsg(btn){
+
+  btn.closest(".msg").remove();
+
 }
 
 /* EDIT */
-function edit(id){
-  let newMsg = prompt("Edit message:");
+function editMsg(btn){
+
+  let text =
+  btn.closest(".content")
+  .querySelector(".text");
+
+  let newMsg =
+  prompt("Edit message", text.innerHTML);
+
   if(!newMsg) return;
 
-  socket.emit("edit",{id,newMsg});
+  text.innerHTML = newMsg;
+
 }
-
-/* UPDATE EDIT */
-socket.on("edit",(data)=>{
-  document.querySelectorAll(".text").forEach(el=>{
-    if(el.dataset?.id === data.id){
-      el.innerText = data.newMsg;
-    }
-  });
-});
-
-/* DELETE UPDATE */
-socket.on("delete",(id)=>{
-  document.querySelectorAll(".msg").forEach(el=>{
-    if(el.innerHTML.includes(id)){
-      el.remove();
-    }
-  });
-});
 
 /* ONLINE */
 socket.on("online",(users)=>{
-  document.getElementById("online").innerHTML =
-  "🟢 Online:<br>" + users.join("<br>");
+
+  document.getElementById("online")
+  .innerHTML =
+
+  "<h4>🟢 Online</h4>" +
+
+  users.map(u=>
+    `
+    <div class="userCard"
+    onclick="openDM('${u}')">
+
+      ${u}
+
+    </div>
+    `
+  ).join("");
+
 });
 
 /* NOTIFY */
 function notify(d){
-  if(d.user !== user && Notification.permission === "granted"){
-    new Notification(d.user,{body:d.msg});
+
+  if(
+    d.user !== user &&
+    Notification.permission === "granted"
+  ){
+
+    new Notification(
+      d.user,
+      {
+        body:d.msg
+      }
+    );
+
   }
+
 }
 
 Notification.requestPermission();
 
 /* SCROLL */
 function scroll(){
-  let box = document.getElementById("box");
-  box.scrollTop = box.scrollHeight;
+
+  let box =
+  document.getElementById("box");
+
+  box.scrollTop =
+  box.scrollHeight;
+
+}
+
+/* 📸 IMAGE */
+function uploadImage(){
+
+  document
+  .getElementById("imageInput")
+  .click();
+
+}
+
+document
+.getElementById("imageInput")
+.addEventListener("change",(e)=>{
+
+  let file = e.target.files[0];
+
+  let reader =
+  new FileReader();
+
+  reader.onload = ()=>{
+
+    socket.emit("message",{
+      id:Date.now(),
+      user,
+      room,
+      time:new Date()
+      .toLocaleTimeString(),
+
+      msg:`
+      <img
+      src="${reader.result}"
+      width="220"
+      style="
+      border-radius:10px;
+      margin-top:5px;
+      ">
+      `
+    });
+
+  };
+
+  reader.readAsDataURL(file);
+
+});
+
+/* 🎤 VOICE */
+async function recordVoice(){
+
+  let stream =
+  await navigator
+  .mediaDevices
+  .getUserMedia({
+    audio:true
+  });
+
+  let recorder =
+  new MediaRecorder(stream);
+
+  let chunks = [];
+
+  recorder.start();
+
+  recorder.ondataavailable =
+  e => chunks.push(e.data);
+
+  recorder.onstop = ()=>{
+
+    let blob =
+    new Blob(chunks);
+
+    let url =
+    URL.createObjectURL(blob);
+
+    socket.emit("message",{
+
+      id:Date.now(),
+      user,
+      room,
+
+      time:new Date()
+      .toLocaleTimeString(),
+
+      msg:`
+      <audio controls
+      src="${url}">
+      </audio>
+      `
+    });
+
+  };
+
+  setTimeout(()=>{
+    recorder.stop();
+  },3000);
+
 }
 </script>
 

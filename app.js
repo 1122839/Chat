@@ -1,80 +1,131 @@
+import { sendDM, listenDM }
+from "./dm.js";
+
 let socket = io();
 
-let user = localStorage.getItem("user");
+let user =
+localStorage.getItem("user")
+|| prompt("Your name");
 
-if(!user){
-  user = prompt("Enter your name:");
-  localStorage.setItem("user", user);
-}
+localStorage.setItem("user", user);
 
 let room = "global";
+
 let dmTarget = null;
 
-socket.emit("join", user);
+/* 💌 OPEN DM */
+window.openDM = function(name){
 
-/* INIT (history) */
-socket.on("init",(data)=>{
-  if(data[room]){
-    data[room].forEach(addMsg);
-  }
-});
+  dmTarget = name;
 
-/* ROOM */
-function setRoom(r){
-  room = r;
-  dmTarget = null;
-  document.getElementById("box").innerHTML = "";
+  document.getElementById("title")
+  .innerText =
+  "💌 DM: " + name;
+
+  document.getElementById("box")
+  .innerHTML = "";
+
+  listenDM(user,name,(msgs)=>{
+
+    document.getElementById("box")
+    .innerHTML = "";
+
+    msgs.forEach(addMessage);
+
+  });
+
 }
 
-/* SEND */
-function send(){
-  let msg = document.getElementById("msg").value;
-  if(!msg) return;
+/* 🚀 SEND */
+window.send = async function(){
 
+  let input =
+  document.getElementById("msg");
+
+  let text = input.value;
+
+  if(!text) return;
+
+  // 💌 DM
   if(dmTarget){
-    socket.emit("dm",{from:user,to:dmTarget,msg});
+
+    await sendDM(
+      user,
+      dmTarget,
+      text
+    );
+
   } else {
-    socket.emit("message",{user,msg,room});
+
+    socket.emit("message",{
+      user,
+      msg:text,
+      room,
+      time:new Date()
+      .toLocaleTimeString()
+    });
+
   }
 
-  document.getElementById("msg").value = "";
+  input.value = "";
+
 }
 
-/* RECEIVE */
+/* 💬 RECEIVE ROOM */
 socket.on("message",(d)=>{
+
   if(d.room !== room) return;
-  addMsg(d);
+
+  addMessage(d);
+
 });
 
-function addMsg(d){
-  let div = document.createElement("div");
+/* 🎨 ADD MESSAGE */
+function addMessage(d){
+
+  let div =
+  document.createElement("div");
+
   div.className = "msg";
 
-  if(d.user === user) div.classList.add("me");
+  if(
+    d.user === user ||
+    d.from === user
+  ){
+    div.classList.add("me");
+  }
 
-  div.innerHTML = `<b>${d.user}</b><br>${d.msg}`;
+  div.innerHTML = `
+    <div class="avatar"></div>
 
-  document.getElementById("box").appendChild(div);
+    <div class="content">
 
-  document.getElementById("box").scrollTop =
-  document.getElementById("box").scrollHeight;
+      <div class="name">
+        ${d.user || d.from}
+      </div>
+
+      <div class="text">
+        ${d.msg || d.text}
+      </div>
+
+    </div>
+  `;
+
+  document
+  .getElementById("box")
+  .appendChild(div);
+
+  scroll();
+
 }
 
-/* ONLINE */
-socket.on("online",(users)=>{
-  document.getElementById("online").innerHTML =
-  "<b>Online</b><br>" +
-  users.map(u=>`<div class="room" onclick="openDM('${u}')">🟢 ${u}</div>`).join("");
-});
+/* 📜 SCROLL */
+function scroll(){
 
-/* DM */
-function openDM(name){
-  dmTarget = name;
-  document.getElementById("title").innerText = "💌 DM: " + name;
-  document.getElementById("box").innerHTML = "";
+  let box =
+  document.getElementById("box");
+
+  box.scrollTop =
+  box.scrollHeight;
+
 }
-
-socket.on("dm",(d)=>{
-  if(d.from !== user && d.to !== user) return;
-  addMsg({user:d.from,msg:"💌 "+d.msg});
-});
