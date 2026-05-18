@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحة تسجيل الدخول</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="background-container">
+    <div class="login-card">
+
+        <h2>Login</h2>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Username" required>
+                <i class="fas fa-user"></i>
+            </div>
+
+            <div class="input-group">
+                <input type="password" placeholder="Password" required>
+                <i class="fas fa-lock"></i>
+            </div>
+
+            <div class="options">
+                <label><input type="checkbox"> Remember me</label>
+                <a href="#">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+// 🔥 تسجيل دخول مضمون 100%
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let user = document.getElementById("username").value.trim();
+
+    if(user === ""){
+        alert("اكتب اسم المستخدم");
+        return;
+    }
+
+    // حفظ الاسم
+    localStorage.setItem("user", user);
+
+    // انتقال مباشر
+    window.location.href = "index.html";
+});
+</script>
+
+</body>
+</html>

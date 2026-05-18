@@ -1,0 +1,61 @@
+<script>
+
+function switchTab(id,el){
+    document.querySelectorAll('.form').forEach(f=>f.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+}
+
+/* =========================
+   SIGNUP FIX (STABLE)
+========================= */
+function signup(){
+
+    event?.preventDefault();
+
+    let u = s_user.value.trim();
+    let e = s_email.value.trim();
+    let p = s_pass.value.trim();
+
+    if(!u || !e || !p){
+        alert("Fill all fields");
+        return;
+    }
+
+    localStorage.setItem("user",u);
+    localStorage.setItem("email",e);
+    localStorage.setItem("pass",p);
+
+    // 🔥 نمنع أي flicker أو خروج سريع
+    setTimeout(()=>{
+        window.location.replace("index.html");
+    }, 300);
+}
+
+/* =========================
+   LOGIN FIX (STABLE)
+========================= */
+function login(){
+
+    event?.preventDefault();
+
+    let u = l_user.value.trim();
+    let p = l_pass.value.trim();
+
+    let savedU = localStorage.getItem("user");
+    let savedP = localStorage.getItem("pass");
+
+    if(u === savedU && p === savedP){
+
+        setTimeout(()=>{
+            window.location.replace("index.html");
+        }, 300);
+
+    }else{
+        alert("Wrong credentials");
+    }
+}
+
+</script>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SOULxKILL Course</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Inter, Arial;
+}
+
+body{
+  background:#0b0f14;
+  color:white;
+}
+
+/* HEADER */
+header{
+  padding:18px 22px;
+  background:#121a23;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.title{
+  color:#00ffcc;
+  font-weight:800;
+}
+
+/* LAYOUT */
+.container{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:20px;
+  padding:20px;
+}
+
+/* SIDEBAR */
+.sidebar{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.item{
+  background:#121a23;
+  padding:12px;
+  border-radius:12px;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,0.05);
+  transition:0.2s;
+}
+
+.item:hover{
+  border-color:#00ffcc;
+  transform:translateY(-2px);
+}
+
+/* CONTENT */
+.content{
+  background:#121a23;
+  padding:20px;
+  border-radius:18px;
+}
+
+h2{
+  color:#00ffcc;
+  margin-bottom:10px;
+}
+
+p{
+  color:#aaa;
+}
+
+/* CODE */
+.code{
+  background:#0a0f14;
+  padding:15px;
+  border-radius:12px;
+  margin-top:15px;
+  color:#00ffcc;
+  font-family:monospace;
+  white-space:pre-line;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  margin-top:15px;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(90deg,#00ffcc,#00c3ff);
+  font-weight:700;
+  cursor:pointer;
+}
+
+.xp{
+  color:#00ffcc;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="title">🚀 SOULxKILL Academy</div>
+  <div class="xp">⭐ XP: <span id="xp">0</span></div>
+</header>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="item" onclick="load('python')">🐍 Python</div>
+    <div class="item" onclick="load('js')">🌐 JavaScript</div>
+    <div class="item" onclick="load('html')">💻 HTML</div>
+    <div class="item" onclick="load('cpp')">⚙ C++</div>
+    <div class="item" onclick="load('game')">🎮 Game Dev</div>
+
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <h2 id="title">Choose a Course</h2>
+    <p id="desc">Select a programming language</p>
+
+    <div class="code" id="code">---</div>
+
+    <button onclick="complete()">✔ Complete Lesson</button>
+
+  </div>
+
+</div>
+
+<script>
+
+let xp = parseInt(localStorage.getItem("xp") || 0);
+document.getElementById("xp").innerText = xp;
+
+let courses = {
+  python:{
+    title:"Python 🐍",
+    desc:"Learn Python from zero",
+    code:`print("Hello World")`
+  },
+  js:{
+    title:"JavaScript 🌐",
+    desc:"Web interactivity",
+    code:`console.log("Hello")`
+  },
+  html:{
+    title:"HTML 💻",
+    desc:"Web structure",
+    code:`<h1>Hello</h1>`
+  },
+  cpp:{
+    title:"C++ ⚙",
+    desc:"Powerful programming",
+    code:`#include<iostream>`
+  },
+  game:{
+    title:"Game Dev 🎮",
+    desc:"Create games",
+    code:`Game Loop Running...`
+  }
+};
+
+function load(c){
+  document.getElementById("title").innerText = courses[c].title;
+  document.getElementById("desc").innerText = courses[c].desc;
+  document.getElementById("code").innerText = courses[c].code;
+  window.currentCourse = c;
+}
+
+function complete(){
+  xp += 30;
+  localStorage.setItem("xp", xp);
+  document.getElementById("xp").innerText = xp;
+
+  alert("🔥 +30 XP Earned!");
+}
+
+</script>
+
+</body>
+</html>

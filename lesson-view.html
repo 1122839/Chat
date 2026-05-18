@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b0f1a;
+  color:white;
+  text-align:center;
+  padding:30px;
+}
+
+.box{
+  background:#151d30;
+  padding:20px;
+  border-radius:12px;
+  max-width:500px;
+  margin:auto;
+}
+button{
+  margin-top:15px;
+  padding:10px;
+  width:200px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(90deg,#6a00ff,#00c3ff);
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📚 الدرس</h1>
+
+<div class="box" id="content">جاري التحميل...</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const course = params.get("course");
+const lesson = params.get("lesson");
+
+let box = document.getElementById("content");
+
+// 🔴 تحقق من البيانات
+if(!course || !lesson){
+  box.innerHTML = "❌ خطأ: لا يوجد درس";
+}
+else{
+
+  if(course === "python"){
+    box.innerHTML = `
+      <h2>🐍 Python</h2>
+      <p>الدرس رقم: ${lesson}</p>
+      <button onclick="next()">التالي</button>
+    `;
+  }
+
+  else if(course === "web"){
+    box.innerHTML = `
+      <h2>🌐 Web</h2>
+      <p>الدرس رقم: ${lesson}</p>
+      <button onclick="next()">التالي</button>
+    `;
+  }
+
+  else if(course === "unity"){
+    box.innerHTML = `
+      <h2>🎮 Unity</h2>
+      <p>الدرس رقم: ${lesson}</p>
+      <button onclick="next()">التالي</button>
+    `;
+  }
+
+  else{
+    box.innerHTML = "❌ كورس غير معروف";
+  }
+}
+
+function next(){
+  alert("🚀 الدرس القادم قريبًا");
+}
+
+</script>
+
+</body>
+</html>

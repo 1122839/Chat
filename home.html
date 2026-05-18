@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Home</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#0b0f1a;color:white}
+header{padding:15px;background:#111827;display:flex;justify-content:space-between}
+.card{margin:20px;padding:20px;background:#151d30;border-radius:15px}
+button{width:100%;padding:10px;margin-top:10px;border:none;border-radius:10px;background:linear-gradient(90deg,#00ffcc,#00c3ff)}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>👤 <span id="user"></span></div>
+<button onclick="goChat()">💬 Chat</button>
+</header>
+
+<div class="card">
+<h3>🐍 Python</h3>
+<button onclick="openCourse('python')">ابدأ</button>
+</div>
+
+<div class="card">
+<h3>🌐 Web</h3>
+<button onclick="openCourse('web')">ابدأ</button>
+</div>
+
+<div class="card">
+<h3>🎮 Unity</h3>
+<button onclick="openCourse('unity')">ابدأ</button>
+</div>
+
+<script>
+
+document.getElementById("user").innerText =
+localStorage.getItem("user");
+
+function openCourse(c){
+  localStorage.setItem("course",c);
+  window.location.href="course.html";
+}
+
+function goChat(){
+  window.location.href="chat.html";
+}
+
+</script>
+
+</body>
+</html>

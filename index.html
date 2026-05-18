@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ChatX ULTRA PRO</title>
+
+<style>
+body{
+  margin:0;
+  font-family:system-ui;
+  display:flex;
+  height:100vh;
+  background:#0b0f1a;
+  color:white;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:260px;
+  background:#111827;
+  padding:10px;
+}
+
+.room{
+  padding:10px;
+  margin:6px 0;
+  background:#1f2937;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.room:hover{background:#374151}
+
+/* CHAT */
+.chat{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+
+.top{
+  height:60px;
+  background:#111827;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 15px;
+  border-bottom:1px solid #1f2937;
+}
+
+/* BOX */
+.box{
+  flex:1;
+  overflow:auto;
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+/* MESSAGE */
+.msg{
+  display:flex;
+  gap:10px;
+  background:#1f2937;
+  padding:10px;
+  border-radius:12px;
+  max-width:75%;
+  position:relative;
+}
+
+.me{
+  background:#5865F2;
+  margin-left:auto;
+}
+
+.avatar{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  background:#374151;
+}
+
+.content{
+  display:flex;
+  flex-direction:column;
+}
+
+.name{
+  font-size:13px;
+  font-weight:bold;
+  color:#9ca3af;
+}
+
+.text{
+  font-size:14px;
+}
+
+.time{
+  font-size:10px;
+  opacity:0.5;
+  margin-top:3px;
+}
+
+/* actions */
+.actions{
+  margin-top:5px;
+}
+
+.actions button{
+  font-size:10px;
+  margin-right:5px;
+  padding:4px 6px;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+/* INPUT */
+.input{
+  display:flex;
+  padding:10px;
+  background:#111827;
+  border-top:1px solid #1f2937;
+}
+
+input{
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#1f2937;
+  color:white;
+}
+
+button{
+  margin-left:10px;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#5865F2;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover{background:#4752c4}
+
+/* online */
+.online{
+  font-size:12px;
+  opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h3>🔥 ChatX ULTRA</h3>
+
+  <div class="room" onclick="setRoom('global')">🌍 Global</div>
+  <div class="room" onclick="setRoom('gaming')">🎮 Gaming</div>
+  <div class="room" onclick="setRoom('friends')">👥 Friends</div>
+
+  <hr>
+  <div id="online" class="online"></div>
+</div>
+
+<div class="chat">
+
+  <div class="top">
+    <div id="title"># global</div>
+    <div>⚡ Live Chat</div>
+  </div>
+
+  <div class="box" id="box"></div>
+
+  <div class="input">
+    <input id="msg" placeholder="Type message...">
+    <button onclick="send()">Send</button>
+  </div>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+let socket = io();
+
+let user = prompt("Your name:");
+let room = "global";
+
+socket.emit("join", user);
+
+/* ROOM */
+function setRoom(r){
+  room = r;
+  document.getElementById("title").innerText = "# " + room;
+  document.getElementById("box").innerHTML = "";
+}
+
+/* SEND */
+function send(){
+  let msg = document.getElementById("msg").value;
+  if(!msg) return;
+
+  socket.emit("message",{
+    id: Date.now(),
+    user,
+    msg,
+    room,
+    time: new Date().toLocaleTimeString()
+  });
+
+  document.getElementById("msg").value = "";
+}
+
+/* RECEIVE */
+socket.on("message",(d)=>{
+
+  if(d.room !== room) return;
+
+  let div = document.createElement("div");
+  div.className = "msg";
+
+  if(d.user === user) div.classList.add("me");
+
+  div.innerHTML = `
+    <div class="avatar"></div>
+
+    <div class="content">
+      <div class="name">${d.user} <span class="time">${d.time}</span></div>
+      <div class="text">${d.msg}</div>
+
+      <div class="actions">
+        <button onclick="del('${d.id}')">🗑</button>
+        <button onclick="edit('${d.id}')">✏️</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("box").appendChild(div);
+
+  scroll();
+
+  notify(d);
+});
+
+/* DELETE */
+function del(id){
+  socket.emit("delete",id);
+}
+
+/* EDIT */
+function edit(id){
+  let newMsg = prompt("Edit message:");
+  if(!newMsg) return;
+
+  socket.emit("edit",{id,newMsg});
+}
+
+/* UPDATE EDIT */
+socket.on("edit",(data)=>{
+  document.querySelectorAll(".text").forEach(el=>{
+    if(el.dataset?.id === data.id){
+      el.innerText = data.newMsg;
+    }
+  });
+});
+
+/* DELETE UPDATE */
+socket.on("delete",(id)=>{
+  document.querySelectorAll(".msg").forEach(el=>{
+    if(el.innerHTML.includes(id)){
+      el.remove();
+    }
+  });
+});
+
+/* ONLINE */
+socket.on("online",(users)=>{
+  document.getElementById("online").innerHTML =
+  "🟢 Online:<br>" + users.join("<br>");
+});
+
+/* NOTIFY */
+function notify(d){
+  if(d.user !== user && Notification.permission === "granted"){
+    new Notification(d.user,{body:d.msg});
+  }
+}
+
+Notification.requestPermission();
+
+/* SCROLL */
+function scroll(){
+  let box = document.getElementById("box");
+  box.scrollTop = box.scrollHeight;
+}
+</script>
+
+</body>
+</html>

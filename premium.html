@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SOULxKILL Premium Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Inter,Arial;
+}
+
+body{
+  background:#070b10;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND EFFECT */
+.bg{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:
+  radial-gradient(circle at top left,#00ffcc22,transparent 30%),
+  radial-gradient(circle at bottom right,#00c3ff22,transparent 30%);
+  z-index:-1;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px;
+  background:rgba(255,255,255,0.03);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  position:sticky;
+  top:0;
+}
+
+.logo{
+  font-size:30px;
+  font-weight:800;
+  color:#00ffcc;
+}
+
+.top-btn{
+  padding:12px 18px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(90deg,#00ffcc,#00c3ff);
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:100px 20px 70px;
+}
+
+.hero h1{
+  font-size:65px;
+  line-height:1.1;
+  margin-bottom:20px;
+}
+
+.hero span{
+  background:linear-gradient(90deg,#00ffcc,#00c3ff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  color:#aaa;
+  max-width:800px;
+  margin:auto;
+  font-size:18px;
+  line-height:1.7;
+}
+
+.hero button{
+  margin-top:30px;
+  padding:16px 30px;
+  border:none;
+  border-radius:16px;
+  background:linear-gradient(90deg,#00ffcc,#00c3ff);
+  font-size:18px;
+  font-weight:800;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.hero button:hover{
+  transform:scale(1.05);
+}
+
+/* COURSES */
+.section-title{
+  text-align:center;
+  font-size:42px;
+  margin-top:40px;
+  margin-bottom:30px;
+}
+
+.grid{
+  max-width:1300px;
+  margin:auto;
+  padding:20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:22px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:24px;
+  padding:24px;
+  transition:0.35s;
+  position:relative;
+  overflow:hidden;
+}
+
+.card::before{
+  content:'';
+  position:absolute;
+  width:200px;
+  height:200px;
+  background:#00ffcc11;
+  border-radius:50%;
+  top:-80px;
+  right:-80px;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  border-color:#00ffcc;
+  box-shadow:0 0 40px rgba(0,255,204,0.12);
+}
+
+.lock{
+  position:absolute;
+  top:18px;
+  right:18px;
+  background:gold;
+  color:black;
+  padding:7px 12px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.card h2{
+  margin-top:20px;
+  margin-bottom:12px;
+  font-size:30px;
+}
+
+.card p{
+  color:#aaa;
+  line-height:1.7;
+  margin-bottom:18px;
+}
+
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.tag{
+  background:#121a23;
+  padding:8px 12px;
+  border-radius:10px;
+  font-size:13px;
+}
+
+.buy-btn{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(90deg,#ffb300,#ff7300);
+  color:white;
+  font-weight:800;
+  cursor:pointer;
+  font-size:16px;
+  transition:0.3s;
+}
+
+.buy-btn:hover{
+  transform:scale(1.03);
+}
+
+/* FEATURES */
+.features{
+  max-width:1200px;
+  margin:80px auto;
+  padding:20px;
+}
+
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.feature{
+  background:rgba(255,255,255,0.04);
+  border-radius:20px;
+  padding:25px;
+  text-align:center;
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+.feature h3{
+  margin-top:15px;
+  margin-bottom:10px;
+}
+
+.feature p{
+  color:#aaa;
+  line-height:1.6;
+}
+
+/* PRICE */
+.price-box{
+  max-width:900px;
+  margin:80px auto;
+  text-align:center;
+  background:linear-gradient(135deg,#00ffcc11,#00c3ff11);
+  border:1px solid rgba(0,255,204,0.15);
+  padding:50px 25px;
+  border-radius:30px;
+}
+
+.price-box h1{
+  font-size:60px;
+  margin-bottom:10px;
+}
+
+.price-box p{
+  color:#aaa;
+  margin-bottom:25px;
+  line-height:1.7;
+}
+
+.price-btn{
+  padding:18px 35px;
+  border:none;
+  border-radius:18px;
+  background:linear-gradient(90deg,#00ffcc,#00c3ff);
+  font-size:20px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:40px;
+  color:#666;
+  margin-top:60px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+.hero h1{
+  font-size:42px;
+}
+
+.section-title{
+  font-size:32px;
+}
+
+.price-box h1{
+  font-size:40px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<header>
+
+<div class="logo">
+🚀 SOULxKILL
+</div>
+
+<button class="top-btn" onclick="buyPremium()">
+💎 Get Premium
+</button>
+
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+<h1>
+Become A <span>Programming Master</span>
+</h1>
+
+<p>
+Learn Python, JavaScript, HTML, CSS,
+React, Game Development, Backend,
+AI Basics and real projects inside one
+powerful premium academy.
+</p>
+
+<button onclick="buyPremium()">
+🔥 Unlock Everything - $5
+</button>
+
+</section>
+
+<!-- COURSES -->
+<h1 class="section-title">
+💻 Premium Courses
+</h1>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="lock">
+🔒 PREMIUM
+</div>
+
+<h2>🐍 Python</h2>
+
+<p>
+Master Python from beginner to advanced
+with real projects and automation.
+</p>
+
+<div class="tags">
+<div class="tag">Automation</div>
+<div class="tag">Bots</div>
+<div class="tag">AI</div>
+</div>
+
+<button class="buy-btn" onclick="buyPremium()">
+Unlock Course
+</button>
+
+</div>
+
+<div class="card">
+
+<div class="lock">
+🔒 PREMIUM
+</div>
+
+<h2>🌐 JavaScript</h2>
+
+<p>
+Build powerful websites and modern apps
+with JavaScript.
+</p>
+
+<div class="tags">
+<div class="tag">Frontend</div>
+<div class="tag">DOM</div>
+<div class="tag">Apps</div>
+</div>
+
+<button class="buy-btn" onclick="buyPremium()">
+Unlock Course
+</button>
+
+</div>
+
+<div class="card">
+
+<div class="lock">
+🔒 PREMIUM
+</div>
+
+<h2>🎮 Game Development</h2>
+
+<p>
+Create your own games using modern engines
+and coding systems.
+</p>
+
+<div class="tags">
+<div class="tag">Unity</div>
+<div class="tag">2D</div>
+<div class="tag">3D</div>
+</div>
+
+<button class="buy-btn" onclick="buyPremium()">
+Unlock Course
+</button>
+
+</div>
+
+<div class="card">
+
+<div class="lock">
+🔒 PREMIUM
+</div>
+
+<h2>⚛ React</h2>
+
+<p>
+Learn professional frontend development
+with React and components.
+</p>
+
+<div class="tags">
+<div class="tag">Components</div>
+<div class="tag">Hooks</div>
+<div class="tag">Frontend</div>
+</div>
+
+<button class="buy-btn" onclick="buyPremium()">
+Unlock Course
+</button>
+
+</div>
+
+<div class="card">
+
+<div class="lock">
+🔒 PREMIUM
+</div>
+
+<h2>🟢 Node.js</h2>
+
+<p>
+Build APIs, backend systems and authentication.
+</p>
+
+<div class="tags">
+<div class="tag">API</div>
+<div class="tag">Backend</div>
+<div class="tag">Express</div>
+</div>
+
+<button class="buy-btn" onclick="buyPremium()">
+Unlock Course
+</button>
+
+</div>
+
+<div class="card">
+
+<div class="lock">
+🔒 PREMIUM
+</div>
+
+<h2>🎨 UI Design</h2>
+
+<p>
+Create beautiful modern interfaces
+like professional apps.
+</p>
+
+<div class="tags">
+<div class="tag">Design</div>
+<div class="tag">Animations</div>
+<div class="tag">Modern UI</div>
+</div>
+
+<button class="buy-btn" onclick="buyPremium()">
+Unlock Course
+</button>
+
+</div>
+
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+
+<h1 class="section-title">
+🔥 Why SOULxKILL Academy?
+</h1>
+
+<div class="feature-grid">
+
+<div class="feature">
+<h3>🏆 Certificates</h3>
+<p>Earn certificates after completing courses.</p>
+</div>
+
+<div class="feature">
+<h3>💻 Real Projects</h3>
+<p>Build real applications and websites.</p>
+</div>
+
+<div class="feature">
+<h3>🚀 Lifetime Access</h3>
+<p>Pay once and keep access forever.</p>
+</div>
+
+<div class="feature">
+<h3>📱 Mobile Friendly</h3>
+<p>Works perfectly on phones and tablets.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PRICE -->
+<div class="price-box">
+
+<h1>$5</h1>
+
+<p>
+Unlock all premium courses,
+all future updates and source codes.
+</p>
+
+<button class="price-btn" onclick="buyPremium()">
+💎 Buy Premium Now
+</button>
+
+</div>
+
+<footer>
+© 2026 SOULxKILL Academy
+</footer>
+
+<script>
+
+function buyPremium(){
+
+window.location.href =
+"/create-checkout-session?plan=premium";
+
+}
+
+</script>
+
+</body>
+</html>
